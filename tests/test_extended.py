@@ -267,5 +267,11 @@ class HarnessTests(Base):
         self.assertEqual(self.events('tool_result')[0]['result']['error']['code'], 'TOOL_UNAVAILABLE')
 
 
+    def test_57_single_empty_reply_is_retried_once(self):
+        r = self.task([answer(''), answer('Quale ordine intende?')])
+        self.assertEqual((r['status'], r['turns'], r['remote_calls']), ('COMPLETED', 2, 0))
+        self.assertEqual(len(self.events('empty_reply_retry')), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

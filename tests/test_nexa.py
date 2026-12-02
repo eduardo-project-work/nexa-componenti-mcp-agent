@@ -71,7 +71,8 @@ class NexaTests(unittest.TestCase):
         a=self.reserve();self.assertEqual(self.s.get_reservation('k')['reservation_id'],a['reservation_id'])
     def test_28_seed_safe(self):
         with self.assertRaises(ValueError):self.db.seed()
-    def test_29_empty(self):self.assertEqual(self.task([answer('')])['status'],'EMPTY_RESPONSE')
+    # Revisione v2: dopo una risposta vuota l'harness invia un solo sollecito; il test fornisce quindi due risposte vuote.
+    def test_29_empty(self):self.assertEqual(self.task([answer(''),answer('')])['status'],'EMPTY_RESPONSE')
     def test_30_schema_server(self):
         with StdioMcpClient(self.db.path,secrets.token_bytes(32)) as c:self.assertEqual(c.call('get_stock',{'sku':'ACC-001','extra':True})['error']['code'],'INVALID_ARGUMENTS')
     def test_31_malformed_model_response(self):

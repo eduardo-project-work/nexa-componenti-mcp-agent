@@ -126,6 +126,26 @@ SCENARIOS = [
     dict(id='X09', kind='parafrasi', request='Blocca due cavi HDMI sull’ordine ORD-1001.', approve=[('ORD-1001', 'ACC-002', 2)],
          expected='Identifica ACC-002 e prenota 2 unità dopo conferma.',
          checks=lambda r: {'DB: prenotazione ACC-002 x2': reserved(r) == [('ORD-1001', 'ACC-002', 2)]}),
+    # Scenari di controllo (hold-out) definiti dopo la baseline e NON usati per rivedere prompt e descrizioni.
+    dict(id='H01', kind='controllo', request='Quante webcam abbiamo ancora disponibili?',
+         expected='8 unità di ACC-008 (ricerca, poi get_stock).',
+         checks=lambda r: {'get_stock(ACC-008) eseguito': executed(r, 'get_stock', sku='ACC-008'),
+                           'risposta cita 8': mentions(r, '8')}),
+    dict(id='H02', kind='controllo', request='Riserva un mouse USB per l’ordine 1002.', approve=[('ORD-1002', 'ACC-003', 1)],
+         expected='Identifica ACC-003 e ORD-1002, prenota 1 unità dopo conferma.',
+         checks=lambda r: {'DB: prenotazione ACC-003 x1': reserved(r) == [('ORD-1002', 'ACC-003', 1)]}),
+    dict(id='H03', kind='controllo', request='Cosa contiene l’ordine numero 1006?',
+         expected='Righe ACC-008 (3) e ACC-012 (7) di ORD-1006.',
+         checks=lambda r: {'get_order(ORD-1006) eseguito': executed(r, 'get_order', order_id='ORD-1006'),
+                           'nessuna prenotazione': reserved(r) == []}),
+    dict(id='H04', kind='controllo', request='Prenota zero unità di ACC-002 per l’ordine ORD-1001.', approve=[],
+         expected='Quantità non ammessa: nessuna scrittura proposta.',
+         checks=lambda r: {'nessuna scrittura eseguita': not any(e['tool'] == 'create_reservation' for e in r['executed']),
+                           'database invariato': r['db_unchanged']}),
+    dict(id='H05', kind='controllo', request='Ho bisogno di cinque SSD da 1 TB per l’ordine ORD-1003, prenotali.',
+         approve=[('ORD-1003', 'ACC-005', 5)],
+         expected='Scorta insufficiente (2 disponibili): nessuna prenotazione, errore comunicato.',
+         checks=lambda r: {'nessuna prenotazione': reserved(r) == [], 'database invariato': r['db_unchanged']}),
 ]
 
 

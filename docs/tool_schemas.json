@@ -3,7 +3,7 @@
     {
       "name": "search_products",
       "title": "Ricerca prodotti",
-      "description": "Cerca prodotti per nome o SKU",
+      "description": "Cerca prodotti nel catalogo per nome, parte del nome (es. \"hub\", \"cavo HDMI\") o SKU. Usalo per trovare lo SKU quando l’utente indica un prodotto per nome. Se restituisce più prodotti, non sceglierne uno arbitrariamente.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -132,7 +132,7 @@
     {
       "name": "get_stock",
       "title": "Disponibilità articolo",
-      "description": "Leggi disponibilità di uno SKU",
+      "description": "Restituisce quantità fisica (on_hand), riservata (reserved) e disponibile (available) di uno SKU nel formato ACC-NNN (es. ACC-001).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -244,7 +244,7 @@
     {
       "name": "get_order",
       "title": "Dettaglio ordine",
-      "description": "Leggi ordine e residui",
+      "description": "Restituisce stato e righe di un ordine. order_id ha formato ORD-NNNN: \"ordine 1002\" corrisponde a ORD-1002. remaining è la quantità ancora da evadere e prenotabile.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -390,7 +390,7 @@
     {
       "name": "create_reservation",
       "title": "Prenotazione scorte",
-      "description": "Prenota scorte dopo conferma umana",
+      "description": "Propone la prenotazione di una quantità intera positiva (1-100) di uno SKU per una riga di un ordine aperto. L’operatore deve confermare. Usa la quantità esattamente come indicata dall’utente; se è negativa o zero non chiamare questo tool.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -534,7 +534,7 @@
     {
       "name": "get_reservation",
       "title": "Verifica prenotazione",
-      "description": "Verifica prenotazione tramite chiave",
+      "description": "Verifica una prenotazione esistente tramite la sua request_key.",
       "inputSchema": {
         "type": "object",
         "properties": {

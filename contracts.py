@@ -36,21 +36,27 @@ def envelope(data):
 
 
 SPECS = {
-    'search_products': ('Cerca prodotti per nome o SKU',
+    'search_products': ('Cerca prodotti nel catalogo per nome, parte del nome (es. "hub", "cavo HDMI") o SKU. '
+                        'Usalo per trovare lo SKU quando l’utente indica un prodotto per nome. Se restituisce più '
+                        'prodotti, non sceglierne uno arbitrariamente.',
                         obj({'query': {'type': 'string', 'minLength': 2, 'maxLength': 80},
                              'limit': {'type': 'integer', 'minimum': 1, 'maximum': 10}}, ('limit',)),
                         obj({'products': {'type': 'array', 'items': PRODUCT, 'maxItems': 10}})),
-    'get_stock': ('Leggi disponibilità di uno SKU',
+    'get_stock': ('Restituisce quantità fisica (on_hand), riservata (reserved) e disponibile (available) di uno '
+                  'SKU nel formato ACC-NNN (es. ACC-001).',
                   obj({'sku': SKU}),
                   obj(dict(sku=SKU, on_hand=NUM, reserved=NUM, available=NUM))),
-    'get_order': ('Leggi ordine e residui',
+    'get_order': ('Restituisce stato e righe di un ordine. order_id ha formato ORD-NNNN: "ordine 1002" '
+                  'corrisponde a ORD-1002. remaining è la quantità ancora da evadere e prenotabile.',
                   obj({'order_id': ORDER}),
                   obj(dict(order_id=ORDER, customer_code=TEXT, status={'enum': ['open', 'closed', 'cancelled']},
                            lines={'type': 'array', 'items': LINE}))),
-    'create_reservation': ('Prenota scorte dopo conferma umana',
+    'create_reservation': ('Propone la prenotazione di una quantità intera positiva (1-100) di uno SKU per una riga '
+                           'di un ordine aperto. L’operatore deve confermare. Usa la quantità esattamente come '
+                           'indicata dall’utente; se è negativa o zero non chiamare questo tool.',
                            obj(dict(order_id=ORDER, sku=SKU, quantity=QTY, request_key=KEY)),
                            obj(RESERVATION | {'replayed': {'type': 'boolean'}})),
-    'get_reservation': ('Verifica prenotazione tramite chiave',
+    'get_reservation': ('Verifica una prenotazione esistente tramite la sua request_key.',
                         obj({'request_key': KEY}),
                         obj(RESERVATION)),
 }
