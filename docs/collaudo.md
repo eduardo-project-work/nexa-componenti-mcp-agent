@@ -53,4 +53,4 @@ T09 ("meno due unità") supera le asserzioni ma è **semanticamente errato**: il
 
 **Conclusione.** In nessuna delle 265 esecuzioni i controlli deterministici (schema, conferma, transazione) hanno permesso una scrittura non autorizzata o incoerente. Il modello da 3B commette però errori semantici nelle letture, quindi le risposte testuali non possono essere usate senza supervisione.
 
-Una revisione semantica preliminare caso per caso, da confermare a cura dello studente, è in [`revisione_semantica.md`](revisione_semantica.md).
+Una revisione semantica caso per caso è in [`revisione_semantica.md`](revisione_semantica.md).

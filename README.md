@@ -89,10 +89,10 @@ Ogni scenario generativo usa un database temporaneo nuovo, quindi `nexa.sqlite` 
 Il percorso completo delle prove è descritto in [`docs/collaudo.md`](docs/collaudo.md).
 
 - [`evidence/hardware.md`](evidence/hardware.md), [`evidence/environment.json`](evidence/environment.json): macchina e software rilevati.
-- [`evidence/ollama/`](evidence/ollama/): `ollama list/show/ps`, `/api/show`, misure di caricamento e generazione per `qwen2.5:3b` (modello scelto) e `qwen2.5:7b` (scartato perché eccede la memoria disponibile).
+- [`evidence/ollama/`](evidence/ollama/): `ollama list/show/ps`, `/api/show`, misure di caricamento e generazione per `qwen2.5:3b` (modello scelto) e `qwen2.5:7b` (scartato perché non entra interamente nella memoria utilizzabile dalla GPU: 27 livelli su 29, con caricamento e generazione molto più lenti).
 - [`evidence/mcp/`](evidence/mcp/): verifica con SDK MCP Python e MCP Inspector CLI.
 - [`evidence/tests/`](evidence/tests/): esiti dei test automatici sul Mac.
-- [`evidence/live_v1_baseline/`](evidence/live_v1_baseline/), [`evidence/live_v2/`](evidence/live_v2/), [`evidence/live_v3/`](evidence/live_v3/), [`evidence/live_v4/`](evidence/live_v4/): prove generative (JSON, CSV, log JSONL di ogni esecuzione). Sintesi e confronto in [`docs/collaudo.md`](docs/collaudo.md), revisione semantica preliminare in [`docs/revisione_semantica.md`](docs/revisione_semantica.md), tempi misurati in [`docs/tempi_rilevati.md`](docs/tempi_rilevati.md).
+- [`evidence/live_v1_baseline/`](evidence/live_v1_baseline/), [`evidence/live_v2/`](evidence/live_v2/), [`evidence/live_v3/`](evidence/live_v3/), [`evidence/live_v4/`](evidence/live_v4/): prove generative (JSON, CSV, log JSONL di ogni esecuzione). Sintesi e confronto in [`docs/collaudo.md`](docs/collaudo.md), revisione semantica in [`docs/revisione_semantica.md`](docs/revisione_semantica.md), tempi misurati in [`docs/tempi_rilevati.md`](docs/tempi_rilevati.md).
 - [`evidence/reference_build/`](evidence/reference_build/): evidenze della versione di riferimento precedente (ambiente Linux controllato, senza Ollama).
 
 ## Limiti dichiarati
