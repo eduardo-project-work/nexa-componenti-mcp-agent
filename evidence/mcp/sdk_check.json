@@ -1,0 +1,216 @@
+{
+  "sdk": "mcp (Python) 2.3.0",
+  "checks": [
+    {
+      "check": "initialize",
+      "passed": true,
+      "detail": {
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "nexa-inventory",
+          "title": "Nexa Componenti – magazzino",
+          "version": "1.1.0"
+        },
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        }
+      }
+    },
+    {
+      "check": "tools/list (validato dai modelli Pydantic dell’SDK)",
+      "passed": true,
+      "detail": [
+        {
+          "name": "search_products",
+          "annotations": {
+            "title": "Ricerca prodotti",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get_stock",
+          "annotations": {
+            "title": "Disponibilità articolo",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get_order",
+          "annotations": {
+            "title": "Dettaglio ordine",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "create_reservation",
+          "annotations": {
+            "title": "Prenotazione scorte",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get_reservation",
+          "annotations": {
+            "title": "Verifica prenotazione",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        }
+      ]
+    },
+    {
+      "check": "tools/call get_stock",
+      "passed": true,
+      "detail": {
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "sku": "ACC-001",
+            "on_hand": 18,
+            "reserved": 0,
+            "available": 18
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "check": "tools/call search_products",
+      "passed": true,
+      "detail": {
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "products": [
+              {
+                "sku": "ACC-001",
+                "name": "Hub USB-C 6 porte",
+                "description": "Articolo dimostrativo",
+                "unit_price_cents": 1250
+              },
+              {
+                "sku": "ACC-012",
+                "name": "Hub USB-C 4 porte",
+                "description": "Articolo dimostrativo",
+                "unit_price_cents": 4000
+              }
+            ]
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "check": "tools/call get_order",
+      "passed": true,
+      "detail": {
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "order_id": "ORD-1002",
+            "customer_code": "CLI-002",
+            "status": "open",
+            "lines": [
+              {
+                "order_id": "ORD-1002",
+                "sku": "ACC-003",
+                "requested_qty": 3,
+                "fulfilled_qty": 0,
+                "remaining": 3
+              },
+              {
+                "order_id": "ORD-1002",
+                "sku": "ACC-004",
+                "requested_qty": 10,
+                "fulfilled_qty": 2,
+                "remaining": 8
+              }
+            ]
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "check": "errore applicativo NOT_FOUND con isError=true",
+      "passed": true,
+      "detail": {
+        "isError": true,
+        "structuredContent": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "SKU assente",
+            "retryable": false
+          }
+        }
+      }
+    },
+    {
+      "check": "scrittura senza consenso respinta",
+      "passed": true,
+      "detail": {
+        "isError": true,
+        "structuredContent": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "CONSENT_REQUIRED",
+            "message": "Conferma assente o non valida",
+            "retryable": false
+          }
+        }
+      }
+    },
+    {
+      "check": "argomenti non conformi respinti",
+      "passed": true,
+      "detail": {
+        "isError": true,
+        "structuredContent": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "INVALID_ARGUMENTS",
+            "message": "Parametri non conformi",
+            "retryable": false
+          }
+        }
+      }
+    },
+    {
+      "check": "tool sconosciuto → errore di protocollo",
+      "passed": true,
+      "detail": {
+        "exception": "MCPError",
+        "message": "Invalid params"
+      }
+    },
+    {
+      "check": "ping",
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,29 @@
+flowchart TD
+  A[Richiesta operatore] --> B{tempo < 180 s e<br/>turni < 6?}
+  B -- no --> Z1[DEADLINE / MAX_ITERATIONS]
+  B -- sì --> C[Chiamata al modello]
+  C -- errore HTTP o risposta malformata --> Z2[MODEL_ERROR]
+  C --> D{tool_calls presenti?}
+  D -- no, testo vuoto --> Z3[EMPTY_RESPONSE]
+  D -- no, testo --> Z4[COMPLETED]
+  D -- sì, più di 4 --> Z5[TOOL_LIMIT]
+  D -- sì --> E[Per ogni proposta]
+  E --> F{budget di 12 proposte?}
+  F -- esaurito --> Z5
+  F --> G{tool ammesso?}
+  G -- no --> R1[risultato TOOL_UNAVAILABLE]
+  G -- sì --> H{argomenti conformi<br/>allo schema?}
+  H -- no --> R2[risultato INVALID_ARGUMENTS]
+  H -- sì --> I{terza proposta identica?}
+  I -- sì --> Z6[REPEAT_LIMIT]
+  I -- no --> J{scrittura?}
+  J -- sì --> K[[controllo sulle scritture]]
+  J -- no --> L[tools/call via MCP]
+  K --> L
+  L -- errore di trasporto --> Z7[TRANSPORT_ERROR / WRITE_UNCERTAIN]
+  L --> M[risultato aggiunto alla cronologia]
+  R1 --> M
+  R2 --> M
+  M --> N{3 errori consecutivi?}
+  N -- sì --> Z8[ERROR_LIMIT]
+  N -- no --> B

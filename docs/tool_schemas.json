@@ -1,642 +1,683 @@
-[
-  {
-    "name": "search_products",
-    "description": "Cerca prodotti per nome o SKU",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "query": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 80
+{
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Ricerca prodotti",
+      "description": "Cerca prodotti per nome o SKU",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
         },
-        "limit": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10
-        }
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
       },
-      "required": [
-        "query"
-      ],
-      "additionalProperties": false
-    },
-    "outputSchema": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": true
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "products": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "sku": {
-                        "type": "string",
-                        "pattern": "^ACC-[0-9]{3}$"
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sku": {
+                          "type": "string",
+                          "pattern": "^ACC-[0-9]{3}$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "unit_price_cents": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
                       },
-                      "name": {
-                        "type": "string"
-                      },
-                      "description": {
-                        "type": "string"
-                      },
-                      "unit_price_cents": {
-                        "type": "integer",
-                        "minimum": 0
-                      }
+                      "required": [
+                        "sku",
+                        "name",
+                        "description",
+                        "unit_price_cents"
+                      ],
+                      "additionalProperties": false
                     },
-                    "required": [
-                      "sku",
-                      "name",
-                      "description",
-                      "unit_price_cents"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "maxItems": 10
-                }
-              },
-              "required": [
-                "products"
-              ],
-              "additionalProperties": false
-            },
-            "error": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": false
-            },
-            "data": {
-              "type": "null"
-            },
-            "error": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                },
-                "retryable": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "code",
-                "message",
-                "retryable"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        }
-      ]
-    },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": false,
-      "openWorldHint": false
-    }
-  },
-  {
-    "name": "get_stock",
-    "description": "Leggi disponibilit\u00e0 di uno SKU",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "sku": {
-          "type": "string",
-          "pattern": "^ACC-[0-9]{3}$"
-        }
-      },
-      "required": [
-        "sku"
-      ],
-      "additionalProperties": false
-    },
-    "outputSchema": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": true
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "sku": {
-                  "type": "string",
-                  "pattern": "^ACC-[0-9]{3}$"
-                },
-                "on_hand": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "reserved": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "available": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "required": [
-                "sku",
-                "on_hand",
-                "reserved",
-                "available"
-              ],
-              "additionalProperties": false
-            },
-            "error": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": false
-            },
-            "data": {
-              "type": "null"
-            },
-            "error": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                },
-                "retryable": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "code",
-                "message",
-                "retryable"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        }
-      ]
-    },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": false,
-      "openWorldHint": false
-    }
-  },
-  {
-    "name": "get_order",
-    "description": "Leggi ordine e residui",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "order_id": {
-          "type": "string",
-          "pattern": "^ORD-[0-9]{4}$"
-        }
-      },
-      "required": [
-        "order_id"
-      ],
-      "additionalProperties": false
-    },
-    "outputSchema": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": true
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "order_id": {
-                  "type": "string",
-                  "pattern": "^ORD-[0-9]{4}$"
-                },
-                "customer_code": {
-                  "type": "string"
-                },
-                "status": {
-                  "enum": [
-                    "open",
-                    "closed",
-                    "cancelled"
-                  ]
-                },
-                "lines": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "order_id": {
-                        "type": "string",
-                        "pattern": "^ORD-[0-9]{4}$"
-                      },
-                      "sku": {
-                        "type": "string",
-                        "pattern": "^ACC-[0-9]{3}$"
-                      },
-                      "requested_qty": {
-                        "type": "integer",
-                        "minimum": 0
-                      },
-                      "fulfilled_qty": {
-                        "type": "integer",
-                        "minimum": 0
-                      },
-                      "remaining": {
-                        "type": "integer",
-                        "minimum": 0
-                      }
-                    },
-                    "required": [
-                      "order_id",
-                      "sku",
-                      "requested_qty",
-                      "fulfilled_qty",
-                      "remaining"
-                    ],
-                    "additionalProperties": false
+                    "maxItems": 10
                   }
-                }
-              },
-              "required": [
-                "order_id",
-                "customer_code",
-                "status",
-                "lines"
-              ],
-              "additionalProperties": false
-            },
-            "error": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": false
-            },
-            "data": {
-              "type": "null"
-            },
-            "error": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
                 },
-                "message": {
-                  "type": "string"
-                },
-                "retryable": {
-                  "type": "boolean"
-                }
+                "required": [
+                  "products"
+                ],
+                "additionalProperties": false
               },
-              "required": [
-                "code",
-                "message",
-                "retryable"
-              ],
-              "additionalProperties": false
-            }
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
           },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        }
-      ]
-    },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": false,
-      "openWorldHint": false
-    }
-  },
-  {
-    "name": "create_reservation",
-    "description": "Prenota scorte dopo conferma umana",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "order_id": {
-          "type": "string",
-          "pattern": "^ORD-[0-9]{4}$"
-        },
-        "sku": {
-          "type": "string",
-          "pattern": "^ACC-[0-9]{3}$"
-        },
-        "quantity": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100
-        },
-        "request_key": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 100
-        }
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
       },
-      "required": [
-        "order_id",
-        "sku",
-        "quantity",
-        "request_key"
-      ],
-      "additionalProperties": false
+      "annotations": {
+        "title": "Ricerca prodotti",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
     },
-    "outputSchema": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": true
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "reservation_id": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "order_id": {
-                  "type": "string",
-                  "pattern": "^ORD-[0-9]{4}$"
-                },
-                "sku": {
-                  "type": "string",
-                  "pattern": "^ACC-[0-9]{3}$"
-                },
-                "quantity": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100
-                },
-                "request_key": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 100
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "replayed": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "reservation_id",
-                "order_id",
-                "sku",
-                "quantity",
-                "request_key",
-                "created_at",
-                "replayed"
-              ],
-              "additionalProperties": false
-            },
-            "error": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
+    {
+      "name": "get_stock",
+      "title": "Disponibilità articolo",
+      "description": "Leggi disponibilità di uno SKU",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "pattern": "^ACC-[0-9]{3}$"
+          }
         },
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": false
-            },
-            "data": {
-              "type": "null"
-            },
-            "error": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                },
-                "retryable": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "code",
-                "message",
-                "retryable"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        }
-      ]
-    },
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "idempotentHint": true,
-      "openWorldHint": false
-    }
-  },
-  {
-    "name": "get_reservation",
-    "description": "Verifica prenotazione tramite chiave",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "request_key": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 100
-        }
+        "required": [
+          "sku"
+        ],
+        "additionalProperties": false
       },
-      "required": [
-        "request_key"
-      ],
-      "additionalProperties": false
-    },
-    "outputSchema": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": true
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "reservation_id": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "order_id": {
-                  "type": "string",
-                  "pattern": "^ORD-[0-9]{4}$"
-                },
-                "sku": {
-                  "type": "string",
-                  "pattern": "^ACC-[0-9]{3}$"
-                },
-                "quantity": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100
-                },
-                "request_key": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 100
-                },
-                "created_at": {
-                  "type": "string"
-                }
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
               },
-              "required": [
-                "reservation_id",
-                "order_id",
-                "sku",
-                "quantity",
-                "request_key",
-                "created_at"
-              ],
-              "additionalProperties": false
+              "data": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "pattern": "^ACC-[0-9]{3}$"
+                  },
+                  "on_hand": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reserved": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "available": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "sku",
+                  "on_hand",
+                  "reserved",
+                  "available"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
             },
-            "error": {
-              "type": "null"
-            }
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
           },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "annotations": {
+        "title": "Disponibilità articolo",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_order",
+      "title": "Dettaglio ordine",
+      "description": "Leggi ordine e residui",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "pattern": "^ORD-[0-9]{4}$"
+          }
         },
-        {
-          "type": "object",
-          "properties": {
-            "ok": {
-              "const": false
-            },
-            "data": {
-              "type": "null"
-            },
-            "error": {
-              "type": "object",
-              "properties": {
-                "code": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                },
-                "retryable": {
-                  "type": "boolean"
-                }
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
               },
-              "required": [
-                "code",
-                "message",
-                "retryable"
-              ],
-              "additionalProperties": false
-            }
+              "data": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "pattern": "^ORD-[0-9]{4}$"
+                  },
+                  "customer_code": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "closed",
+                      "cancelled"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "order_id": {
+                          "type": "string",
+                          "pattern": "^ORD-[0-9]{4}$"
+                        },
+                        "sku": {
+                          "type": "string",
+                          "pattern": "^ACC-[0-9]{3}$"
+                        },
+                        "requested_qty": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "fulfilled_qty": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "order_id",
+                        "sku",
+                        "requested_qty",
+                        "fulfilled_qty",
+                        "remaining"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "customer_code",
+                  "status",
+                  "lines"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
           },
-          "required": [
-            "ok",
-            "data",
-            "error"
-          ],
-          "additionalProperties": false
-        }
-      ]
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "annotations": {
+        "title": "Dettaglio ordine",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
     },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": false,
-      "openWorldHint": false
+    {
+      "name": "create_reservation",
+      "title": "Prenotazione scorte",
+      "description": "Prenota scorte dopo conferma umana",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "pattern": "^ORD-[0-9]{4}$"
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "^ACC-[0-9]{3}$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "request_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "order_id",
+          "sku",
+          "quantity",
+          "request_key"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "reservation_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "order_id": {
+                    "type": "string",
+                    "pattern": "^ORD-[0-9]{4}$"
+                  },
+                  "sku": {
+                    "type": "string",
+                    "pattern": "^ACC-[0-9]{3}$"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "request_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "created_at": {
+                    "type": "string"
+                  },
+                  "replayed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "reservation_id",
+                  "order_id",
+                  "sku",
+                  "quantity",
+                  "request_key",
+                  "created_at",
+                  "replayed"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "annotations": {
+        "title": "Prenotazione scorte",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_reservation",
+      "title": "Verifica prenotazione",
+      "description": "Verifica prenotazione tramite chiave",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "request_key"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "reservation_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "order_id": {
+                    "type": "string",
+                    "pattern": "^ORD-[0-9]{4}$"
+                  },
+                  "sku": {
+                    "type": "string",
+                    "pattern": "^ACC-[0-9]{3}$"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "request_key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "created_at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reservation_id",
+                  "order_id",
+                  "sku",
+                  "quantity",
+                  "request_key",
+                  "created_at"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "annotations": {
+        "title": "Verifica prenotazione",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
     }
+  ],
+  "model_write_schema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4}$"
+      },
+      "sku": {
+        "type": "string",
+        "pattern": "^ACC-[0-9]{3}$"
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "order_id",
+      "sku",
+      "quantity"
+    ],
+    "additionalProperties": false
   }
-]
+}

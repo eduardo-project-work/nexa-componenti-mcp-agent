@@ -1,0 +1,36 @@
+erDiagram
+  PRODUCTS ||--o| INVENTORY : "ha giacenza"
+  PRODUCTS ||--o{ ORDER_LINES : "compare in"
+  ORDERS ||--|{ ORDER_LINES : contiene
+  ORDER_LINES ||--o{ RESERVATIONS : "riservata da"
+  PRODUCTS {
+    TEXT sku PK
+    TEXT name
+    TEXT description
+    INTEGER unit_price_cents "CHECK >= 0"
+  }
+  INVENTORY {
+    TEXT sku PK, FK
+    INTEGER on_hand "CHECK >= 0"
+    INTEGER reserved "0 <= reserved <= on_hand"
+  }
+  ORDERS {
+    TEXT order_id PK
+    TEXT customer_code
+    TEXT status "open | closed | cancelled"
+  }
+  ORDER_LINES {
+    TEXT order_id PK, FK
+    TEXT sku PK, FK
+    INTEGER requested_qty "CHECK > 0"
+    INTEGER fulfilled_qty "0 <= fulfilled <= requested"
+  }
+  RESERVATIONS {
+    INTEGER reservation_id PK
+    TEXT order_id FK
+    TEXT sku FK
+    INTEGER quantity "CHECK > 0"
+    TEXT request_key UK
+    TEXT fingerprint
+    TEXT created_at
+  }

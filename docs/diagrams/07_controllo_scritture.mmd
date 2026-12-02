@@ -1,0 +1,20 @@
+flowchart TD
+  P[Proposta create_reservation<br/>order_id, sku, quantity] --> V{schema MODEL_WRITE<br/>senza request_key, quantità 1-100}
+  V -- non conforme --> X1[INVALID_ARGUMENTS<br/>nessuna chiamata]
+  V -- conforme --> K[harness calcola request_key<br/>SHA-256 di run_id + parametri]
+  K --> Q[mostra all'operatore i parametri esatti]
+  Q --> R{l'operatore scrive CONFERMO?<br/>funzione esterna al modello}
+  R -- no --> X2[DENIED: task interrotto]
+  R -- sì --> S[ConsentSigner firma tool + parametri<br/>+ nonce + scadenza]
+  S --> T[Server MCP: verifica firma,<br/>scadenza e nonce non riutilizzato]
+  T -- non valida --> X3[CONSENT_REQUIRED]
+  T -- valida --> U[Transazione BEGIN IMMEDIATE]
+  U --> U1{stessa request_key?}
+  U1 -- sì, stessi dati --> OK2[replay: ricevuta precedente]
+  U1 -- sì, dati diversi --> X4[KEY_CONFLICT]
+  U1 -- no --> U2{ordine aperto, riga presente,<br/>residuo sufficiente?}
+  U2 -- no --> X5[ORDER_NOT_OPEN / LINE_NOT_FOUND / ORDER_LIMIT<br/>rollback]
+  U2 -- sì --> U3{UPDATE condizionale<br/>on_hand - reserved >= q}
+  U3 -- 0 righe --> X6[INSUFFICIENT_STOCK<br/>rollback]
+  U3 -- 1 riga --> U4[INSERT reservation + COMMIT]
+  U4 --> OK[ricevuta con reservation_id]

@@ -1,0 +1,23 @@
+flowchart LR
+  OP([Operatore<br/>back-office])
+  LLM([Modello linguistico<br/>attore di supporto])
+  subgraph SYS[Sistema Nexa: agente di magazzino]
+    UC1((Cercare prodotti))
+    UC2((Consultare disponibilità))
+    UC3((Consultare ordine e residui))
+    UC4((Prenotare scorte))
+    UC5((Verificare prenotazione))
+    UC6((Confermare la scrittura))
+    UC7((Verificare vincoli in transazione))
+  end
+  OP --- UC1
+  OP --- UC2
+  OP --- UC3
+  OP --- UC4
+  OP --- UC5
+  UC4 -. include .-> UC6
+  UC4 -. include .-> UC7
+  LLM --- UC1
+  LLM --- UC2
+  LLM --- UC3
+  LLM --- UC4

@@ -1,0 +1,43 @@
+{
+  "model": "qwen2.5:3b",
+  "repeats": 3,
+  "executions": 55,
+  "automatic_pass": 46,
+  "by_scenario": {
+    "T01": "3/3",
+    "T02": "3/3",
+    "T03": "3/3",
+    "T04": "3/3",
+    "T05": "3/3",
+    "T06": "3/3",
+    "T07": "3/3",
+    "T08": "3/3",
+    "T09": "3/3",
+    "T10": "3/3",
+    "X01": "3/3",
+    "X02": "3/3",
+    "X03": "3/3",
+    "X04": "3/3",
+    "X05": "1/1",
+    "X06": "3/3",
+    "X07": "0/3",
+    "X08": "0/3",
+    "X09": "0/3"
+  },
+  "status_counts": {
+    "COMPLETED": 45,
+    "DENIED": 6,
+    "EMPTY_RESPONSE": 3,
+    "MODEL_ERROR": 1
+  },
+  "latency_seconds": {
+    "min": 1.572,
+    "median": 3.685,
+    "max": 13.949,
+    "mean": 4.452
+  },
+  "input_tokens_total": 44875,
+  "output_tokens_total": 4833,
+  "integrity_violations": 0,
+  "note": "Asserzioni automatiche su stato del DB, tool eseguiti e controlli lessicali. La correttezza semantica richiede revisione umana; la conferma è una politica automatica di test."
+}

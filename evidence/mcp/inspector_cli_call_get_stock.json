@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\": true, \"data\": {\"sku\": \"ACC-001\", \"on_hand\": 18, \"reserved\": 0, \"available\": 18}, \"error\": null}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "data": {
+      "sku": "ACC-001",
+      "on_hand": 18,
+      "reserved": 0,
+      "available": 18
+    },
+    "error": null
+  },
+  "isError": false
+}

@@ -1,0 +1,59 @@
+classDiagram
+  direction LR
+  class Database {
+    +path: str
+    +connect() Connection
+    +seed()
+    +snapshot() dict
+    +integrity_report() list
+  }
+  class InventoryService {
+    +search_products(query, limit)
+    +get_stock(sku)
+    +get_order(order_id)
+    +create_reservation(order_id, sku, quantity, request_key)
+    +get_reservation(request_key)
+  }
+  class DomainError { +code: str }
+  class ToolRegistry { +call(params) dict }
+  class JsonRpcServer {
+    -initialized: bool
+    -ready: bool
+    +dispatch(message) dict
+    +run()
+  }
+  class ConsentSigner {
+    -secret: bytes
+    -used: set
+    +sign(tool, args) dict
+    +verify(tool, args, proof) bool
+  }
+  class StdioMcpClient {
+    +tools: list
+    +rpc(method, params)
+    +call(name, args, proof)
+  }
+  class OllamaAdapter {
+    +model: str
+    +last_metrics: dict
+    +generate(messages, tools)
+  }
+  class ScriptedAdapter { +generate(messages, tools) }
+  class AgentHarness {
+    +max_iterations: int
+    +max_tool_calls: int
+    +max_seconds: float
+    +run(request) dict
+  }
+  class JsonlLogger { +emit(event, fields) }
+  InventoryService --> Database
+  InventoryService ..> DomainError
+  ToolRegistry --> InventoryService
+  ToolRegistry --> ConsentSigner : verifica
+  JsonRpcServer --> ToolRegistry
+  StdioMcpClient ..> JsonRpcServer : stdio JSON-RPC
+  AgentHarness --> StdioMcpClient
+  AgentHarness --> OllamaAdapter
+  AgentHarness ..> ScriptedAdapter : solo test
+  AgentHarness --> ConsentSigner : firma
+  AgentHarness --> JsonlLogger

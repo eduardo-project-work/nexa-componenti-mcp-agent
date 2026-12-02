@@ -1,0 +1,16 @@
+flowchart LR
+  OP([Operatore di back-office]) -->|richiesta in italiano| CLI[cli.py<br/>interfaccia e conferma CONFERMO]
+  subgraph H[Processo harness]
+    CLI --> AH[AgentHarness<br/>ciclo, limiti, controlli]
+    AH <-->|generate messages+tools| AD[OllamaAdapter]
+    AH --> CS[ConsentSigner<br/>HMAC dei parametri approvati]
+    AH --> LG[(JsonlLogger<br/>log JSONL)]
+    AH <--> MC[StdioMcpClient]
+  end
+  AD <-->|HTTP /api/chat<br/>127.0.0.1:11434| OL[Ollama 0.40.19<br/>qwen2.5:3b Q4_K_M<br/>Metal, Apple M1]
+  MC <-->|JSON-RPC 2.0 su stdio<br/>MCP 2025-11-25| SV
+  subgraph S[Processo server MCP]
+    SV[JsonRpcServer] --> TR[ToolRegistry<br/>schemi + verifica consenso]
+    TR --> IS[InventoryService<br/>regole di dominio]
+  end
+  IS <-->|SQL parametrizzato<br/>BEGIN IMMEDIATE| DB[(SQLite<br/>dati sintetici)]

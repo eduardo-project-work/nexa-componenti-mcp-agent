@@ -1,0 +1,21 @@
+time=2026-12-02T11:27:05.121+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Metal compute=0.0 name=MTL0 description="Apple M1" libdirs="" driver=0.0 pci_id="" type=iGPU total="5.3 GiB" available="5.3 GiB"
+time=2026-12-02T11:27:05.121+01:00 level=INFO source=routes.go:2596 msg="vram-based default context" total_vram="5.3 GiB" default_num_ctx=4096
+time=2026-12-02T11:29:46.725+01:00 level=INFO source=sched.go:1180 msg="disabling mmap for llama-server load by default" model=PROJECT_ROOT reason=metal_partial_offload
+ggml_metal_device_init: GPU name:   MTL0 (Apple M1)
+ggml_metal_device_init: recommendedMaxWorkingSetSize  =  5726.63 MB
+cmn  common_param:   - MTL0    : Apple M1 (5461 MiB, 5460 MiB free)
+common_memory_breakdown_print: |   - MTL0 (Apple M1)    |  5461 = 5460 + (4763 =  4168 +     448 +     147) +       -4762 |
+common_memory_breakdown_print: |   - MTL0 (Apple M1)    |  5461 = 5460 + (   0 =     0 +       0 +       0) +           0 |
+common_params_fit_impl: filling dense layers back-to-front:
+common_memory_breakdown_print: |   - MTL0 (Apple M1)    |  5461 = 5460 + (4763 =  4168 +     448 +     147) +       -4762 |
+common_memory_breakdown_print: |   - MTL0 (Apple M1)    |  5461 = 5460 + (4432 =  3883 +     416 +     133) +       -4432 |
+common_memory_breakdown_print: |   - MTL0 (Apple M1)    |  5461 = 5460 + (4590 =  4025 +     432 +     133) +       -4590 |
+common_params_fit_impl:   - MTL0 (Apple M1): 27 layers,   4432 MiB used,   1028 MiB free
+llama_prepare_model_devices: using device MTL0 (Apple M1) (unknown id) - 5460 MiB free
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 26 repeating layers to GPU
+load_tensors: offloaded 27/29 layers to GPU
+load_tensors:         MTL0 model buffer size =  3883.68 MiB
+llama_kv_cache:       MTL0 KV buffer size =   416.00 MiB
+llama_kv_cache: size =  448.00 MiB (  8192 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+sched_reserve:       MTL0 compute buffer size =   133.01 MiB

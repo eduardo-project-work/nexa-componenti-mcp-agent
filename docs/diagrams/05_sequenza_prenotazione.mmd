@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor OP as Operatore
+  participant H as AgentHarness
+  participant M as Ollama (qwen2.5:3b)
+  participant C as StdioMcpClient
+  participant S as Server MCP
+  participant D as SQLite
+  OP->>H: "Prenota tre unità di ACC-001 per ORD-1001"
+  H->>M: POST /api/chat (messaggi + 5 tool)
+  M-->>H: tool_call create_reservation(ORD-1001, ACC-001, 3)
+  H->>H: elenco ammesso + schema MODEL_WRITE + calcolo request_key
+  H->>OP: mostra parametri esatti
+  OP-->>H: CONFERMO
+  H->>H: firma HMAC (nonce, scadenza 30 s)
+  H->>C: call(create_reservation, args, prova)
+  C->>S: tools/call + _meta nexa/consent
+  S->>S: valida inputSchema e verifica firma
+  S->>D: BEGIN IMMEDIATE, controlli, UPDATE condizionale, INSERT, COMMIT
+  D-->>S: reservation_id
+  S-->>C: structuredContent ok=true, isError=false
+  C-->>H: ricevuta (validata con outputSchema)
+  H->>M: risultato del tool
+  M-->>H: risposta testuale
+  H-->>OP: status COMPLETED + ricevuta + log JSONL
