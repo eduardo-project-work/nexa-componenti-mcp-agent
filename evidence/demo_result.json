@@ -1,0 +1,98 @@
+{
+  "result": {
+    "status": "COMPLETED",
+    "text": "Controllare la ricevuta e la disponibilità restituita.",
+    "provider": "scripted",
+    "turns": 5,
+    "proposals": 4,
+    "remote_calls": 4,
+    "receipts": [
+      {
+        "reservation_id": 1,
+        "order_id": "ORD-1001",
+        "sku": "ACC-001",
+        "quantity": 3,
+        "request_key": "f09127b0757b6314653c189a0edca287422de2647d2e977a5c44ca0712a8789d",
+        "created_at": "2026-12-02T09:00:00.973458+00:00",
+        "replayed": false
+      }
+    ],
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "final_state": {
+    "inventory": [
+      {
+        "sku": "ACC-001",
+        "on_hand": 18,
+        "reserved": 3
+      },
+      {
+        "sku": "ACC-002",
+        "on_hand": 30,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-003",
+        "on_hand": 12,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-004",
+        "on_hand": 20,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-005",
+        "on_hand": 2,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-006",
+        "on_hand": 0,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-007",
+        "on_hand": 25,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-008",
+        "on_hand": 8,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-009",
+        "on_hand": 9,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-010",
+        "on_hand": 10,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-011",
+        "on_hand": 6,
+        "reserved": 0
+      },
+      {
+        "sku": "ACC-012",
+        "on_hand": 12,
+        "reserved": 0
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": 1,
+        "order_id": "ORD-1001",
+        "sku": "ACC-001",
+        "quantity": 3,
+        "request_key": "f09127b0757b6314653c189a0edca287422de2647d2e977a5c44ca0712a8789d",
+        "fingerprint": "a847d0ec99e614d0bb699792ba784bb8d7224da54474a289079d0c118f924df8",
+        "created_at": "2026-12-02T09:00:00.973458+00:00"
+      }
+    ]
+  }
+}

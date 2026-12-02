@@ -1,0 +1,35 @@
+test_01_catalog (test_nexa.NexaTests.test_01_catalog) ... ok
+test_02_stock (test_nexa.NexaTests.test_02_stock) ... ok
+test_03_order (test_nexa.NexaTests.test_03_order) ... ok
+test_04_confirmed (test_nexa.NexaTests.test_04_confirmed) ... ok
+test_05_denied (test_nexa.NexaTests.test_05_denied) ... ok
+test_06_insufficient (test_nexa.NexaTests.test_06_insufficient) ... ok
+test_07_clarify_scripted (test_nexa.NexaTests.test_07_clarify_scripted) ... ok
+test_08_outside_scripted (test_nexa.NexaTests.test_08_outside_scripted) ... ok
+test_09_unknown_tool (test_nexa.NexaTests.test_09_unknown_tool) ... ok
+test_10_negative (test_nexa.NexaTests.test_10_negative) ... ok
+test_11_locked (test_nexa.NexaTests.test_11_locked) ... ok
+test_12_budget (test_nexa.NexaTests.test_12_budget) ... ok
+test_13_closed (test_nexa.NexaTests.test_13_closed) ... ok
+test_14_replay (test_nexa.NexaTests.test_14_replay) ... ok
+test_15_offline (test_nexa.NexaTests.test_15_offline) ... ok
+test_16_unknown_sku (test_nexa.NexaTests.test_16_unknown_sku) ... ok
+test_17_direct_no_consent (test_nexa.NexaTests.test_17_direct_no_consent) ... ok
+test_18_tamper (test_nexa.NexaTests.test_18_tamper) ... ok
+test_19_nonce (test_nexa.NexaTests.test_19_nonce) ... ok
+test_20_key_conflict (test_nexa.NexaTests.test_20_key_conflict) ... ok
+test_21_remaining (test_nexa.NexaTests.test_21_remaining) ... ok
+test_22_foreign_line (test_nexa.NexaTests.test_22_foreign_line) ... ok
+test_23_concurrent (test_nexa.NexaTests.test_23_concurrent) ... ok
+test_24_repeat (test_nexa.NexaTests.test_24_repeat) ... ok
+test_25_errors (test_nexa.NexaTests.test_25_errors) ... ok
+test_26_extra_parameter (test_nexa.NexaTests.test_26_extra_parameter) ... ok
+test_27_reconcile (test_nexa.NexaTests.test_27_reconcile) ... ok
+test_28_seed_safe (test_nexa.NexaTests.test_28_seed_safe) ... ok
+test_29_empty (test_nexa.NexaTests.test_29_empty) ... ok
+test_30_schema_server (test_nexa.NexaTests.test_30_schema_server) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 29.905s
+
+OK

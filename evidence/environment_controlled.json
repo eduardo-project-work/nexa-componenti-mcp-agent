@@ -1,0 +1,16 @@
+{
+  "collected_at": "2026-12-02T08:59:57.881763+00:00",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus_visible": 5,
+  "ram_bytes_visible": 6236819456,
+  "gpu_report": null,
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "jsonschema": "4.26.0",
+  "ollama_version": null,
+  "configured_model": "qwen2.5:7b",
+  "installed_models": null,
+  "loaded_models": null,
+  "notes": "null = non rilevato; la RAM visibile in un container non è la RAM del PC di Eduardo. Verificare GPU/VRAM manualmente se non rilevata."
+}
