@@ -28,8 +28,11 @@ test_27_reconcile (test_nexa.NexaTests.test_27_reconcile) ... ok
 test_28_seed_safe (test_nexa.NexaTests.test_28_seed_safe) ... ok
 test_29_empty (test_nexa.NexaTests.test_29_empty) ... ok
 test_30_schema_server (test_nexa.NexaTests.test_30_schema_server) ... ok
+test_31_malformed_model_response (test_nexa.NexaTests.test_31_malformed_model_response) ... ok
+test_32_truncated_model_response (test_nexa.NexaTests.test_32_truncated_model_response) ... ok
+test_33_ollama_adapter_contract_mock (test_nexa.NexaTests.test_33_ollama_adapter_contract_mock) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 29.905s
+Ran 33 tests in 31.222s
 
 OK

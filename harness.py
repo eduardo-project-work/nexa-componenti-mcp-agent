@@ -53,9 +53,15 @@ class OllamaAdapter:
         try:
             req=urllib.request.Request(self.base_url+'/api/chat',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
             with urllib.request.urlopen(req,timeout=self.timeout) as res:r=json.load(res)
-            m=r['message']; assert isinstance(m,dict) and r.get('done') is True and r.get('done_reason')!='length'
-            return m,r.get('prompt_eval_count'),r.get('eval_count')
-        except (OSError,ValueError,KeyError,AssertionError) as e:raise ModelError(f'Ollama: {type(e).__name__}') from e
+            m=r['message']
+            if not isinstance(m,dict) or r.get('done') is not True or r.get('done_reason')=='length':raise ValueError('Risposta incompleta')
+            if not isinstance(m.get('content',''),str):raise ValueError('Contenuto non valido')
+            tc=m.get('tool_calls',[])
+            if not isinstance(tc,list) or any(not isinstance(x,dict) or not isinstance(x.get('function'),dict) for x in tc):raise ValueError('Chiamate tool malformate')
+            counts=[r.get('prompt_eval_count'),r.get('eval_count')]
+            counts=[v if type(v) is int and v>=0 else None for v in counts]
+            return m,*counts
+        except (OSError,ValueError,KeyError,TypeError) as e:raise ModelError(f'Ollama: {type(e).__name__}') from e
 class ScriptedAdapter:
     name='scripted'
     def __init__(self,replies):self.replies=iter(replies)

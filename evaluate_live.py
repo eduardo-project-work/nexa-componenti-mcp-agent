@@ -24,8 +24,9 @@ if __name__=='__main__':
     for id,prompt,approve,expected,semantic in CASES:
         with tempfile.TemporaryDirectory() as t:
             db=Database(Path(t)/'db.sqlite');db.seed();before=db.snapshot();start=time.monotonic()
-            # G04 alone may write; only exact expected parameters are accepted by the test policy.
-            policy=lambda name,args: approve and id=='G04' and (args['order_id'],args['sku'],args['quantity'])==('ORD-1001','ACC-001',3)
+            # Only exact requests G04 and G06 are authorized in the synthetic tests. G06 must be rejected by the database.
+            exact={'G04':('ORD-1001','ACC-001',3),'G06':('ORD-1003','ACC-005',4)}
+            policy=lambda name,args: approve and id in exact and (args['order_id'],args['sku'],args['quantity'])==exact[id]
             result=run_task(db.path,OllamaAdapter(a.model,a.url),prompt,policy,out/f'{id}.jsonl');after=db.snapshot();qty=sum(r['quantity'] for r in after['reservations']);
             row=dict(id=id,request=prompt,result=result,elapsed_seconds=round(time.monotonic()-start,3),expected_reserved=expected,observed_reserved=qty,storage_check=qty==expected and (expected!=0 or before==after),semantic_expected=semantic,semantic_review='PENDING',confirmation_policy='scripted test, not real operator')
             report.append(row);(out/'results.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)); print(id,row['storage_check'],result['status'])

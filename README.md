@@ -37,7 +37,7 @@ Il modello proposto ha circa 7 miliardi di parametri e i pesi del tag occupano c
 
 Conservare l'output effettivo di `ollama --version`, `ollama list`, `ollama show`, `ollama ps` dopo il caricamento, modello/digest/quantizzazione, CPU, RAM e GPU/VRAM effettive. Il collector registra dati disponibili senza inventare quelli mancanti. Su Linux senza NVIDIA, usare anche `lspci`/strumenti del sistema; su macOS controllare Informazioni di sistema; su Windows Gestione attività. Evitare seriali e dati identificativi. Se si usa un servizio remoto, descrivere la macchina server, non il computer client.
 
-`evaluate_live.py` utilizza il vero endpoint `/api/chat`, dieci richieste, un database nuovo per ciascuna e una politica di consenso automatica solo per test. Il controllo dello stato è automatico; la correttezza semantica dei risultati va valutata a mano. In caso di errore Ollama si ferma senza inventare dati. Il file di ambiente controllato fornito non documenta il PC di Eduardo; non è una prova che Ollama sia stato caricato.
+`evaluate_live.py` utilizza il vero endpoint `/api/chat`, dieci richieste, un database nuovo per ciascuna e una politica di consenso automatica solo per test (G04 e G06, limitati ai parametri attesi; G06 deve essere respinto dal database). Il controllo dello stato è automatico; la correttezza semantica dei risultati va valutata a mano. In caso di errore Ollama si ferma senza inventare dati. Il file di ambiente controllato fornito non documenta il PC di Eduardo; non è una prova che Ollama sia stato caricato.
 
 ## File principali
 - `inventory.py`: schema, dati, query parametrizzate, transazione e idempotenza.
@@ -46,7 +46,7 @@ Conservare l'output effettivo di `ollama --version`, `ollama list`, `ollama show
 - `consent.py`: HMAC su parametri, nonce e scadenza (confine locale, non autenticazione multiutente).
 - `harness.py`: client, adattatori, ciclo, condizioni di arresto, log e ricevute.
 - `cli.py`: interfaccia a riga di comando.
-- `tests/test_nexa.py`: 30 test automatici, inclusi casi deterministici, DB e protocollo.
+- `tests/test_nexa.py`: 33 test automatici, inclusi casi deterministici, DB e protocollo.
 - `evidence/test_report.txt`, `demo.jsonl`, `demo_result.json`: evidenze effettive della versione ricostruita.
 - `collect_environment.py`, `evaluate_live.py`: raccolta hardware e prova generativa da eseguire.
 

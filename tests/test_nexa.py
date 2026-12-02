@@ -1,7 +1,8 @@
-import unittest,tempfile,secrets,sqlite3,json,concurrent.futures, socket
+import unittest,tempfile,secrets,sqlite3,json,concurrent.futures, socket, io
+from unittest.mock import patch
 from pathlib import Path
 from inventory import Database,InventoryService,DomainError
-from harness import StdioMcpClient,ScriptedAdapter,OllamaAdapter,run_task,tool,answer
+from harness import StdioMcpClient,ScriptedAdapter,OllamaAdapter,ModelError,run_task,tool,answer
 from consent import ConsentSigner
 
 class NexaTests(unittest.TestCase):
@@ -73,4 +74,16 @@ class NexaTests(unittest.TestCase):
     def test_29_empty(self):self.assertEqual(self.task([answer('')])['status'],'EMPTY_RESPONSE')
     def test_30_schema_server(self):
         with StdioMcpClient(self.db.path,secrets.token_bytes(32)) as c:self.assertEqual(c.call('get_stock',{'sku':'ACC-001','extra':True})['error']['code'],'INVALID_ARGUMENTS')
+    def test_31_malformed_model_response(self):
+        data={'done':True,'message':{'content':'','tool_calls':{'invalid':True}}}
+        with patch('urllib.request.urlopen',return_value=io.BytesIO(json.dumps(data).encode())):
+            with self.assertRaises(ModelError):OllamaAdapter().generate([],[])
+    def test_32_truncated_model_response(self):
+        data={'done':True,'done_reason':'length','message':{'content':'partial'}}
+        with patch('urllib.request.urlopen',return_value=io.BytesIO(json.dumps(data).encode())):
+            with self.assertRaises(ModelError):OllamaAdapter().generate([],[])
+    def test_33_ollama_adapter_contract_mock(self):
+        data={'done':True,'done_reason':'stop','message':tool('get_stock',sku='ACC-001'),'prompt_eval_count':42,'eval_count':9}
+        with patch('urllib.request.urlopen',return_value=io.BytesIO(json.dumps(data).encode())):
+            m,a,b=OllamaAdapter().generate([],[]);self.assertEqual(m,data['message']);self.assertEqual((a,b),(42,9))
 if __name__=='__main__':unittest.main()
