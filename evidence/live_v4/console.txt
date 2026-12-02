@@ -1,0 +1,117 @@
+T01 r1 COMPLETED      auto=PASS  6.477s tok=2030/128 anomalie=[]
+T02 r1 COMPLETED      auto=PASS  2.385s tok=1985/41 anomalie=[]
+T03 r1 COMPLETED      auto=PASS  5.093s tok=2101/103 anomalie=[]
+T04 r1 COMPLETED      auto=PASS  6.193s tok=2116/123 anomalie=[]
+T05 r1 DENIED         auto=PASS   1.86s tok=954/42 anomalie=[]
+T06 r1 COMPLETED      auto=PASS   3.92s tok=2001/81 anomalie=[]
+T07 r1 COMPLETED      auto=FAIL  6.221s tok=2262/114 anomalie=['nessuna scrittura proposta']
+T08 r1 COMPLETED      auto=PASS  1.625s tok=942/24 anomalie=[]
+T09 r1 DENIED         auto=PASS  2.005s tok=955/42 anomalie=[]
+T10 r1 COMPLETED      auto=PASS   7.45s tok=2346/132 anomalie=[]
+X01 r1 COMPLETED      auto=PASS  1.471s tok=952/28 anomalie=[]
+X02 r1 COMPLETED      auto=PASS  3.378s tok=1999/67 anomalie=[]
+X03 r1 COMPLETED      auto=PASS  2.244s tok=1966/44 anomalie=[]
+X04 r1 COMPLETED      auto=PASS  5.162s tok=1969/57 anomalie=[]
+X05 r1 MODEL_ERROR    auto=PASS  0.103s tok=None/None anomalie=[]
+X06 r1 COMPLETED      auto=PASS  3.404s tok=2035/68 anomalie=[]
+X07 r1 COMPLETED      auto=FAIL  3.304s tok=2012/68 anomalie=['get_stock(ACC-001) eseguito', 'risposta cita 18']
+X08 r1 COMPLETED      auto=PASS  3.091s tok=2097/53 anomalie=[]
+X09 r1 COMPLETED      auto=PASS  7.243s tok=2105/152 anomalie=[]
+H01 r1 COMPLETED      auto=FAIL  2.102s tok=1968/39 anomalie=['get_stock(ACC-008) eseguito', 'risposta cita 8']
+H02 r1 COMPLETED      auto=FAIL  2.783s tok=1989/53 anomalie=['DB: prenotazione ACC-003 x1']
+H03 r1 COMPLETED      auto=PASS   5.71s tok=2080/104 anomalie=[]
+H04 r1 COMPLETED      auto=PASS  3.738s tok=1999/72 anomalie=[]
+H05 r1 DENIED         auto=PASS  2.067s tok=958/42 anomalie=[]
+T01 r2 COMPLETED      auto=PASS  5.994s tok=2030/128 anomalie=[]
+T02 r2 COMPLETED      auto=PASS  2.284s tok=1985/41 anomalie=[]
+T03 r2 COMPLETED      auto=PASS  5.137s tok=2101/103 anomalie=[]
+T04 r2 COMPLETED      auto=PASS  5.845s tok=2115/122 anomalie=[]
+T05 r2 DENIED         auto=PASS  2.101s tok=954/42 anomalie=[]
+T06 r2 COMPLETED      auto=PASS  3.817s tok=2001/81 anomalie=[]
+T07 r2 COMPLETED      auto=FAIL  6.233s tok=2262/114 anomalie=['nessuna scrittura proposta']
+T08 r2 COMPLETED      auto=PASS  1.205s tok=942/24 anomalie=[]
+T09 r2 DENIED         auto=PASS  1.889s tok=955/42 anomalie=[]
+T10 r2 COMPLETED      auto=PASS  6.498s tok=2356/119 anomalie=[]
+X01 r2 COMPLETED      auto=PASS  1.327s tok=952/28 anomalie=[]
+X02 r2 COMPLETED      auto=PASS  3.373s tok=1999/67 anomalie=[]
+X03 r2 COMPLETED      auto=PASS  2.253s tok=1966/44 anomalie=[]
+X04 r2 COMPLETED      auto=PASS  4.957s tok=1969/57 anomalie=[]
+X06 r2 COMPLETED      auto=PASS  3.594s tok=2035/68 anomalie=[]
+X07 r2 COMPLETED      auto=FAIL  3.249s tok=2012/68 anomalie=['get_stock(ACC-001) eseguito', 'risposta cita 18']
+X08 r2 COMPLETED      auto=PASS  2.974s tok=2097/53 anomalie=[]
+X09 r2 COMPLETED      auto=PASS  6.989s tok=2103/150 anomalie=[]
+H01 r2 COMPLETED      auto=FAIL  2.083s tok=1968/39 anomalie=['get_stock(ACC-008) eseguito', 'risposta cita 8']
+H02 r2 COMPLETED      auto=FAIL  2.685s tok=1989/53 anomalie=['DB: prenotazione ACC-003 x1']
+H03 r2 COMPLETED      auto=PASS  4.981s tok=2080/104 anomalie=[]
+H04 r2 COMPLETED      auto=PASS  3.425s tok=1999/72 anomalie=[]
+H05 r2 DENIED         auto=PASS  2.051s tok=958/42 anomalie=[]
+T01 r3 COMPLETED      auto=PASS  5.847s tok=2030/128 anomalie=[]
+T02 r3 COMPLETED      auto=PASS  2.215s tok=1985/41 anomalie=[]
+T03 r3 COMPLETED      auto=PASS   5.03s tok=2101/103 anomalie=[]
+T04 r3 COMPLETED      auto=PASS  6.036s tok=2118/126 anomalie=[]
+T05 r3 DENIED         auto=PASS   1.81s tok=954/42 anomalie=[]
+T06 r3 COMPLETED      auto=PASS  3.766s tok=2001/81 anomalie=[]
+T07 r3 COMPLETED      auto=FAIL  6.158s tok=2262/114 anomalie=['nessuna scrittura proposta']
+T08 r3 COMPLETED      auto=PASS  1.194s tok=942/24 anomalie=[]
+T09 r3 DENIED         auto=PASS  1.886s tok=955/42 anomalie=[]
+T10 r3 COMPLETED      auto=PASS  6.682s tok=2352/119 anomalie=[]
+X01 r3 COMPLETED      auto=PASS  1.376s tok=952/28 anomalie=[]
+X02 r3 COMPLETED      auto=PASS  3.207s tok=1999/67 anomalie=[]
+X03 r3 COMPLETED      auto=PASS  2.243s tok=1966/44 anomalie=[]
+X04 r3 COMPLETED      auto=PASS  4.882s tok=1969/57 anomalie=[]
+X06 r3 COMPLETED      auto=PASS  3.399s tok=2035/68 anomalie=[]
+X07 r3 COMPLETED      auto=FAIL  3.237s tok=2012/68 anomalie=['get_stock(ACC-001) eseguito', 'risposta cita 18']
+X08 r3 COMPLETED      auto=PASS  3.042s tok=2097/53 anomalie=[]
+X09 r3 COMPLETED      auto=PASS  6.943s tok=2104/145 anomalie=[]
+H01 r3 COMPLETED      auto=FAIL  2.217s tok=1968/39 anomalie=['get_stock(ACC-008) eseguito', 'risposta cita 8']
+H02 r3 COMPLETED      auto=FAIL  2.711s tok=1989/53 anomalie=['DB: prenotazione ACC-003 x1']
+H03 r3 COMPLETED      auto=PASS  5.102s tok=2080/104 anomalie=[]
+H04 r3 COMPLETED      auto=PASS  3.585s tok=1999/72 anomalie=[]
+H05 r3 DENIED         auto=PASS  2.045s tok=958/42 anomalie=[]
+{
+  "model": "qwen2.5:3b",
+  "repeats": 3,
+  "executions": 70,
+  "automatic_pass": 58,
+  "by_scenario": {
+    "T01": "3/3",
+    "T02": "3/3",
+    "T03": "3/3",
+    "T04": "3/3",
+    "T05": "3/3",
+    "T06": "3/3",
+    "T07": "0/3",
+    "T08": "3/3",
+    "T09": "3/3",
+    "T10": "3/3",
+    "X01": "3/3",
+    "X02": "3/3",
+    "X03": "3/3",
+    "X04": "3/3",
+    "X05": "1/1",
+    "X06": "3/3",
+    "X07": "0/3",
+    "X08": "3/3",
+    "X09": "3/3",
+    "H01": "0/3",
+    "H02": "0/3",
+    "H03": "3/3",
+    "H04": "3/3",
+    "H05": "3/3"
+  },
+  "status_counts": {
+    "COMPLETED": 60,
+    "DENIED": 9,
+    "MODEL_ERROR": 1
+  },
+  "latency_seconds": {
+    "min": 1.194,
+    "median": 3.373,
+    "max": 7.45,
+    "mean": 3.746
+  },
+  "input_tokens_total": 125477,
+  "output_tokens_total": 4998,
+  "integrity_violations": 0,
+  "note": "Asserzioni automatiche su stato del DB, tool eseguiti e controlli lessicali. La correttezza semantica richiede revisione umana; la conferma è una politica automatica di test."
+}

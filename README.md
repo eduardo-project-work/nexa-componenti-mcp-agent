@@ -36,7 +36,7 @@ I cinque tool: `search_products`, `get_stock`, `get_order`, `create_reservation`
 
 ## Requisiti
 
-- Python 3.11 o successivo; unica dipendenza: `jsonschema` (versioni fissate in `requirements.txt`).
+- Python 3.11 o successivo (collaudo con 3.13.1); unica dipendenza diretta: `jsonschema`, con le dipendenze transitive fissate in `requirements.txt`.
 - Per le prove generative: [Ollama](https://ollama.com/download) e il modello `qwen2.5:3b` (circa 1,9 GB).
 - Il collaudo documentato è stato eseguito su MacBook Pro 13" M1 (2020), 8 GB di memoria unificata, macOS 26.2, Ollama 0.40.19 ([scheda](evidence/hardware.md)).
 
@@ -92,11 +92,12 @@ Il percorso completo delle prove è descritto in [`docs/collaudo.md`](docs/colla
 - [`evidence/ollama/`](evidence/ollama/): `ollama list/show/ps`, `/api/show`, misure di caricamento e generazione per `qwen2.5:3b` (modello scelto) e `qwen2.5:7b` (scartato perché eccede la memoria disponibile).
 - [`evidence/mcp/`](evidence/mcp/): verifica con SDK MCP Python e MCP Inspector CLI.
 - [`evidence/tests/`](evidence/tests/): esiti dei test automatici sul Mac.
-- [`evidence/live_v1_baseline/`](evidence/live_v1_baseline/), [`evidence/live_v2/`](evidence/live_v2/), [`evidence/live_v3/`](evidence/live_v3/): prove generative (JSON, CSV, log JSONL di ogni esecuzione).
+- [`evidence/live_v1_baseline/`](evidence/live_v1_baseline/), [`evidence/live_v2/`](evidence/live_v2/), [`evidence/live_v3/`](evidence/live_v3/), [`evidence/live_v4/`](evidence/live_v4/): prove generative (JSON, CSV, log JSONL di ogni esecuzione). Sintesi e confronto in [`docs/collaudo.md`](docs/collaudo.md), revisione semantica preliminare in [`docs/revisione_semantica.md`](docs/revisione_semantica.md), tempi misurati in [`docs/tempi_rilevati.md`](docs/tempi_rilevati.md).
 - [`evidence/reference_build/`](evidence/reference_build/): evidenze della versione di riferimento precedente (ambiente Linux controllato, senza Ollama).
 
 ## Limiti dichiarati
 
 - MCP: è implementata la revisione **2025-11-25** (handshake `initialize`), solo tool su stdio. La revisione corrente della specifica è la 2026-07-28. La verifica copre un sottoinsieme del protocollo e non costituisce una certificazione di conformità.
-- Il modello da 3 miliardi di parametri commette errori semantici, ad esempio nella scelta dello SKU per nome o nella lettura delle righe d'ordine. I controlli deterministici impediscono scritture non autorizzate o incoerenti, ma non garantiscono che le risposte testuali siano corrette: serve la supervisione dell'operatore.
+- Il modello da 3 miliardi di parametri commette errori semantici: nel giro v4, 58 esecuzioni su 70 superano le asserzioni automatiche; restano errori nella scelta dello SKU per nome (H01), nelle richieste ambigue (T07) e nelle risposte incomplete (X07, H02). I controlli deterministici impediscono scritture non autorizzate o incoerenti, ma non garantiscono che le risposte testuali siano corrette: serve la supervisione dell'operatore.
 - Il prototipo non prevede autenticazione multiutente né annullamento delle prenotazioni. I log JSONL non sono un registro di audit immutabile.
+- Licenza del modello: `qwen2.5:3b` è distribuito con la *Qwen Research License* (non Apache 2.0). Un uso commerciale richiederebbe una verifica della licenza o un modello diverso.

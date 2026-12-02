@@ -289,5 +289,14 @@ class HarnessTests(Base):
                          {'ACC-003': 'Mouse USB', 'ACC-004': 'Tastiera USB'})
 
 
+    def test_60_identical_writes_in_one_turn_are_idempotent(self):
+        write = {'function': {'name': 'create_reservation', 'arguments': {'order_id': 'ORD-1001', 'sku': 'ACC-002', 'quantity': 2}}}
+        r = self.task([{'role': 'assistant', 'content': '', 'tool_calls': [write, write]}, answer('Fatto')])
+        self.assertEqual(r['status'], 'COMPLETED')
+        self.assertEqual([x['replayed'] for x in r['receipts']], [False, True])
+        self.assertEqual(len(self.db.snapshot()['reservations']), 1)
+        self.assertEqual(self.s.get_stock('ACC-002')['reserved'], 2)
+
+
 if __name__ == '__main__':
     unittest.main()

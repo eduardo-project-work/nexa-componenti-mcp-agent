@@ -313,10 +313,11 @@ class AgentHarness:
                         repeats[key] = repeats.get(key, 0) + 1
                         if repeats[key] > 2:
                             return finish('REPEAT_LIMIT', 'Proposta ripetuta')
-                        if name == WRITE and len(tool_calls) > 1:
-                            # v3: la scrittura deve essere l'unica proposta del turno, così il modello la formula
-                            # dopo aver ricevuto i risultati delle letture (nessuna conferma viene richiesta).
-                            result = failure('WRITE_NOT_ALONE', 'Proporre la prenotazione da sola, dopo aver letto i dati')
+                        if name == WRITE and any((c.get('function') or {}).get('name') != WRITE for c in tool_calls):
+                            # v4: una scrittura non può accompagnare letture nello stesso turno: il modello deve
+                            # proporla dopo averne ricevuto i risultati (nessuna conferma viene richiesta).
+                            result = failure('WRITE_NOT_ALONE', 'Proporre la prenotazione in un turno successivo, '
+                                                                'dopo aver ricevuto i risultati delle letture')
                             self.logger.emit('tool_result', tool=name, result=result)
                             messages.append({'role': 'tool', 'tool_name': name, 'content': json.dumps(result, ensure_ascii=False)})
                             errors += 1

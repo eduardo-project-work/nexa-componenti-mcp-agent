@@ -1,0 +1,92 @@
+{
+  "collected_at": "2026-12-02T11:04:54.002022+00:00",
+  "os": "Darwin",
+  "os_release": "25.2.0",
+  "architecture": "arm64",
+  "hardware": {
+    "model_name": "MacBook Pro",
+    "model_identifier": "MacBookPro17,1",
+    "chip": "Apple M1",
+    "cpu_cores_description": "proc 8:4:4",
+    "memory": "8 GB",
+    "gpu_name": "Apple M1",
+    "gpu_cores": "8",
+    "metal_support": "Metal 4",
+    "memory_bytes": 8589934592,
+    "cpu_brand": "Apple M1",
+    "cpu_performance_cores": 4,
+    "cpu_efficiency_cores": 4,
+    "cpu_logical": 8,
+    "arm64": true,
+    "macos_version": "26.2",
+    "macos_build": "25C56",
+    "swap": "total = 4096.00M  used = 3275.69M  free = 820.31M  (encrypted)",
+    "memory_note": "Apple Silicon usa memoria unificata condivisa tra CPU e GPU: non esiste VRAM dedicata."
+  },
+  "disk_free_gib": 5.3,
+  "disk_total_gib": 228.3,
+  "logical_cpus_visible": 8,
+  "python": "3.13.1",
+  "sqlite_library": "3.45.3",
+  "jsonschema": "4.26.0",
+  "git": "2.39.5",
+  "ollama_cli": null,
+  "ollama_version": {
+    "version": "0.40.19"
+  },
+  "configured_model": "qwen2.5:3b",
+  "installed_models": {
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "modified_at": "2026-12-02T11:33:29.673136898+01:00",
+        "size": 1929912432,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  },
+  "loaded_models": {
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "size": 2318747565,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-02T12:14:53.973899+01:00",
+        "size_vram": 2318747565,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "gpu_nvidia": null,
+  "notes": "null = non rilevato. Nessun seriale, UUID, hostname, username o percorso personale viene raccolto."
+}

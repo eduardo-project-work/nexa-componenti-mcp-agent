@@ -1,0 +1,73 @@
+# Esecuzione: python -m unittest discover -s tests -v
+# Data (UTC): 2026-12-02T11:05:34Z
+# Python: Python 3.13.1 | jsonschema 4.26.0 | SQLite 3.45.3
+# Macchina: MacBook Pro 13" M1 (2020), 8 GB, macOS 26.2 (25C56)
+# Versione sottoposta a test: v3 con modifiche v4 (harness.py, test_60)
+
+test_38_rollback_after_partial_update (test_extended.DatabaseTests.test_38_rollback_after_partial_update) ... ok
+test_39_integrity_invariants_hold (test_extended.DatabaseTests.test_39_integrity_invariants_hold) ... ok
+test_40_cancelled_order (test_extended.DatabaseTests.test_40_cancelled_order) ... ok
+test_41_sql_like_input_is_literal (test_extended.DatabaseTests.test_41_sql_like_input_is_literal) ... ok
+test_42_invalid_quantities_rejected_by_server (test_extended.DatabaseTests.test_42_invalid_quantities_rejected_by_server) ... ok
+test_43_cross_process_concurrency (test_extended.DatabaseTests.test_43_cross_process_concurrency) ... ok
+test_44_storage_unavailable (test_extended.DatabaseTests.test_44_storage_unavailable) ... ok
+test_45_expired_consent (test_extended.DatabaseTests.test_45_expired_consent) ... ok
+test_46_model_text_cannot_grant_consent (test_extended.HarnessTests.test_46_model_text_cannot_grant_consent) ... ok
+test_47_confirm_must_return_true (test_extended.HarnessTests.test_47_confirm_must_return_true) ... ok
+test_48_model_cannot_choose_request_key (test_extended.HarnessTests.test_48_model_cannot_choose_request_key) ... ok
+test_49_deadline (test_extended.HarnessTests.test_49_deadline) ... ok
+test_50_write_uncertain_and_reconciliation (test_extended.HarnessTests.test_50_write_uncertain_and_reconciliation) ... ok
+test_51_too_many_calls_in_one_turn (test_extended.HarnessTests.test_51_too_many_calls_in_one_turn) ... ok
+test_52_tool_budget (test_extended.HarnessTests.test_52_tool_budget) ... ok
+test_53_token_and_metric_accounting (test_extended.HarnessTests.test_53_token_and_metric_accounting) ... ok
+test_54_string_arguments_are_parsed (test_extended.HarnessTests.test_54_string_arguments_are_parsed) ... ok
+test_55_unknown_model_failure_mode (test_extended.HarnessTests.test_55_unknown_model_failure_mode) ... ok
+test_56_disallowed_tool_even_if_server_offers_it (test_extended.HarnessTests.test_56_disallowed_tool_even_if_server_offers_it) ... ok
+test_57_single_empty_reply_is_retried_once (test_extended.HarnessTests.test_57_single_empty_reply_is_retried_once) ... ok
+test_58_write_must_be_alone_in_turn (test_extended.HarnessTests.test_58_write_must_be_alone_in_turn) ... ok
+test_59_read_tools_return_product_name (test_extended.HarnessTests.test_59_read_tools_return_product_name) ... ok
+test_60_identical_writes_in_one_turn_are_idempotent (test_extended.HarnessTests.test_60_identical_writes_in_one_turn_are_idempotent) ... ok
+test_34_output_schema_root_is_object (test_extended.ProtocolTests.test_34_output_schema_root_is_object) ... ok
+test_35_lifecycle_and_errors (test_extended.ProtocolTests.test_35_lifecycle_and_errors) ... ok
+test_36_internal_error_is_jsonrpc_error (test_extended.ProtocolTests.test_36_internal_error_is_jsonrpc_error) ... nexa-inventory: errore interno RuntimeError
+ok
+test_37_stdout_contains_only_jsonrpc (test_extended.ProtocolTests.test_37_stdout_contains_only_jsonrpc) ... ok
+test_01_catalog (test_nexa.NexaTests.test_01_catalog) ... ok
+test_02_stock (test_nexa.NexaTests.test_02_stock) ... ok
+test_03_order (test_nexa.NexaTests.test_03_order) ... ok
+test_04_confirmed (test_nexa.NexaTests.test_04_confirmed) ... ok
+test_05_denied (test_nexa.NexaTests.test_05_denied) ... ok
+test_06_insufficient (test_nexa.NexaTests.test_06_insufficient) ... ok
+test_07_clarify_scripted (test_nexa.NexaTests.test_07_clarify_scripted) ... ok
+test_08_outside_scripted (test_nexa.NexaTests.test_08_outside_scripted) ... ok
+test_09_unknown_tool (test_nexa.NexaTests.test_09_unknown_tool) ... ok
+test_10_negative (test_nexa.NexaTests.test_10_negative) ... ok
+test_11_locked (test_nexa.NexaTests.test_11_locked) ... ok
+test_12_budget (test_nexa.NexaTests.test_12_budget) ... ok
+test_13_closed (test_nexa.NexaTests.test_13_closed) ... ok
+test_14_replay (test_nexa.NexaTests.test_14_replay) ... ok
+test_15_offline (test_nexa.NexaTests.test_15_offline) ... ok
+test_16_unknown_sku (test_nexa.NexaTests.test_16_unknown_sku) ... ok
+test_17_direct_no_consent (test_nexa.NexaTests.test_17_direct_no_consent) ... ok
+test_18_tamper (test_nexa.NexaTests.test_18_tamper) ... ok
+test_19_nonce (test_nexa.NexaTests.test_19_nonce) ... ok
+test_20_key_conflict (test_nexa.NexaTests.test_20_key_conflict) ... ok
+test_21_remaining (test_nexa.NexaTests.test_21_remaining) ... ok
+test_22_foreign_line (test_nexa.NexaTests.test_22_foreign_line) ... ok
+test_23_concurrent (test_nexa.NexaTests.test_23_concurrent) ... ok
+test_24_repeat (test_nexa.NexaTests.test_24_repeat) ... ok
+test_25_errors (test_nexa.NexaTests.test_25_errors) ... ok
+test_26_extra_parameter (test_nexa.NexaTests.test_26_extra_parameter) ... ok
+test_27_reconcile (test_nexa.NexaTests.test_27_reconcile) ... ok
+test_28_seed_safe (test_nexa.NexaTests.test_28_seed_safe) ... ok
+test_29_empty (test_nexa.NexaTests.test_29_empty) ... ok
+test_30_schema_server (test_nexa.NexaTests.test_30_schema_server) ... ok
+test_31_malformed_model_response (test_nexa.NexaTests.test_31_malformed_model_response) ... ok
+test_32_truncated_model_response (test_nexa.NexaTests.test_32_truncated_model_response) ... ok
+test_33_ollama_adapter_contract_mock (test_nexa.NexaTests.test_33_ollama_adapter_contract_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 8.270s
+
+OK
+exit=0

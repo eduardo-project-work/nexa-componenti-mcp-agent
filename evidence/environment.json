@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-02T10:42:12.745930+00:00",
+  "collected_at": "2026-12-02T11:05:42.961483+00:00",
   "os": "Darwin",
   "os_release": "25.2.0",
   "architecture": "arm64",
@@ -11,7 +11,7 @@
     "memory": "8 GB",
     "gpu_name": "Apple M1",
     "gpu_cores": "8",
-    "metal_support": "spdisplays_metal4",
+    "metal_support": "Metal 4",
     "memory_bytes": 8589934592,
     "cpu_brand": "Apple M1",
     "cpu_performance_cores": 4,
@@ -20,17 +20,17 @@
     "arm64": true,
     "macos_version": "26.2",
     "macos_build": "25C56",
-    "swap": "total = 4096.00M  used = 2715.94M  free = 1380.06M  (encrypted)",
+    "swap": "total = 4096.00M  used = 3251.69M  free = 844.31M  (encrypted)",
     "memory_note": "Apple Silicon usa memoria unificata condivisa tra CPU e GPU: non esiste VRAM dedicata."
   },
-  "disk_free_gib": 8.8,
+  "disk_free_gib": 5.3,
   "disk_total_gib": 228.3,
   "logical_cpus_visible": 8,
   "python": "3.13.1",
   "sqlite_library": "3.45.3",
   "jsonschema": "4.26.0",
   "git": "2.39.5",
-  "ollama_cli": "0.40.19",
+  "ollama_cli": null,
   "ollama_version": {
     "version": "0.40.19"
   },
@@ -80,7 +80,7 @@
           "parameter_size": "3.1B",
           "quantization_level": "Q4_K_M"
         },
-        "expires_at": "2026-12-02T11:43:50.711695+01:00",
+        "expires_at": "2026-12-02T12:14:53.973899+01:00",
         "size_vram": 2318747565,
         "context_length": 8192,
         "runner": "llamacpp"

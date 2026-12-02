@@ -1,6 +1,6 @@
 # Scheda hardware e software
 
-Rilevata il 2026-12-02T10:42:12.745930+00:00 con `collect_environment.py`.
+Rilevata il 2026-12-02T11:05:42.961483+00:00 con `collect_environment.py`.
 
 | Voce | Valore |
 |---|---|
@@ -9,10 +9,10 @@ Rilevata il 2026-12-02T10:42:12.745930+00:00 con `collect_environment.py`.
 | Architettura | arm64 |
 | Core CPU | 4 performance + 4 efficiency |
 | GPU | Apple M1, 8 core |
-| Metal | spdisplays_metal4 |
+| Metal | Metal 4 |
 | Memoria unificata | 8 GiB |
 | macOS | 26.2 (25C56) |
-| Disco libero al rilevamento | 8.8 GiB su 228.3 GiB |
+| Disco libero al rilevamento | 5.3 GiB su 228.3 GiB |
 | Python | 3.13.1 |
 | SQLite (libreria Python) | 3.45.3 |
 | jsonschema | 4.26.0 |
