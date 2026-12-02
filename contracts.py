@@ -22,7 +22,7 @@ NUM = {'type': 'integer', 'minimum': 0}
 QTY = {'type': 'integer', 'minimum': 1, 'maximum': 100}
 
 PRODUCT = obj(dict(sku=SKU, name=TEXT, description=TEXT, unit_price_cents=NUM))
-LINE = obj(dict(order_id=ORDER, sku=SKU, requested_qty=NUM, fulfilled_qty=NUM, remaining=NUM))
+LINE = obj(dict(order_id=ORDER, sku=SKU, name=TEXT, requested_qty=NUM, fulfilled_qty=NUM, remaining=NUM))
 RESERVATION = dict(reservation_id={'type': 'integer', 'minimum': 1}, order_id=ORDER, sku=SKU,
                    quantity=QTY, request_key=KEY, created_at=TEXT)
 
@@ -45,7 +45,7 @@ SPECS = {
     'get_stock': ('Restituisce quantità fisica (on_hand), riservata (reserved) e disponibile (available) di uno '
                   'SKU nel formato ACC-NNN (es. ACC-001).',
                   obj({'sku': SKU}),
-                  obj(dict(sku=SKU, on_hand=NUM, reserved=NUM, available=NUM))),
+                  obj(dict(sku=SKU, name=TEXT, on_hand=NUM, reserved=NUM, available=NUM))),
     'get_order': ('Restituisce stato e righe di un ordine. order_id ha formato ORD-NNNN: "ordine 1002" '
                   'corrisponde a ORD-1002. remaining è la quantità ancora da evadere e prenotabile.',
                   obj({'order_id': ORDER}),

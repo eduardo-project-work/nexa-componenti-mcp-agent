@@ -83,6 +83,7 @@
           "ok": true,
           "data": {
             "sku": "ACC-001",
+            "name": "Hub USB-C 6 porte",
             "on_hand": 18,
             "reserved": 0,
             "available": 18
@@ -135,6 +136,7 @@
                 "sku": "ACC-003",
                 "requested_qty": 3,
                 "fulfilled_qty": 0,
+                "name": "Mouse USB",
                 "remaining": 3
               },
               {
@@ -142,6 +144,7 @@
                 "sku": "ACC-004",
                 "requested_qty": 10,
                 "fulfilled_qty": 2,
+                "name": "Tastiera USB",
                 "remaining": 8
               }
             ]

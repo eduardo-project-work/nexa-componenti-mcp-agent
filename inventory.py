@@ -148,7 +148,8 @@ class InventoryService:
 
     def get_stock(self, sku):
         with closing(self.database.connect()) as c:
-            r = c.execute('SELECT *, on_hand - reserved AS available FROM inventory WHERE sku = ?', (sku,)).fetchone()
+            r = c.execute('SELECT i.sku, p.name, i.on_hand, i.reserved, i.on_hand - i.reserved AS available '
+                          'FROM inventory i JOIN products p USING(sku) WHERE i.sku = ?', (sku,)).fetchone()
             if r is None:
                 raise DomainError('NOT_FOUND', 'SKU assente')
             return dict(r)
@@ -159,7 +160,8 @@ class InventoryService:
             r = c.execute('SELECT * FROM orders WHERE order_id = ?', (order_id,)).fetchone()
             if r is None:
                 raise DomainError('NOT_FOUND', 'Ordine assente')
-            lines = c.execute('''SELECT l.*, l.requested_qty - l.fulfilled_qty -
+            lines = c.execute('''SELECT l.*, (SELECT name FROM products p WHERE p.sku = l.sku) AS name,
+                                        l.requested_qty - l.fulfilled_qty -
                                         COALESCE((SELECT SUM(quantity) FROM reservations r
                                                   WHERE r.order_id = l.order_id AND r.sku = l.sku), 0) AS remaining
                                  FROM order_lines l WHERE order_id = ? ORDER BY sku''', (order_id,))

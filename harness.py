@@ -313,6 +313,16 @@ class AgentHarness:
                         repeats[key] = repeats.get(key, 0) + 1
                         if repeats[key] > 2:
                             return finish('REPEAT_LIMIT', 'Proposta ripetuta')
+                        if name == WRITE and len(tool_calls) > 1:
+                            # v3: la scrittura deve essere l'unica proposta del turno, così il modello la formula
+                            # dopo aver ricevuto i risultati delle letture (nessuna conferma viene richiesta).
+                            result = failure('WRITE_NOT_ALONE', 'Proporre la prenotazione da sola, dopo aver letto i dati')
+                            self.logger.emit('tool_result', tool=name, result=result)
+                            messages.append({'role': 'tool', 'tool_name': name, 'content': json.dumps(result, ensure_ascii=False)})
+                            errors += 1
+                            if errors >= 3:
+                                return finish('ERROR_LIMIT', 'Tre errori consecutivi')
+                            continue
                         if name == WRITE:
                             # La chiave di idempotenza è calcolata qui, non dal modello.
                             args = args | {'request_key': hashlib.sha256((run + key).encode()).hexdigest()}

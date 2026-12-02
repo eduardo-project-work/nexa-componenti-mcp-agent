@@ -273,5 +273,21 @@ class HarnessTests(Base):
         self.assertEqual(len(self.events('empty_reply_retry')), 1)
 
 
+    def test_58_write_must_be_alone_in_turn(self):
+        reply = {'role': 'assistant', 'content': '', 'tool_calls': [
+            {'function': {'name': 'get_stock', 'arguments': {'sku': 'ACC-001'}}},
+            {'function': {'name': 'create_reservation', 'arguments': {'order_id': 'ORD-1001', 'sku': 'ACC-001', 'quantity': 1}}}]}
+        asked = []
+        r = self.task([reply, answer('Confermi la prenotazione?')], confirm=lambda *a: asked.append(a) or True)
+        self.assertEqual((r['status'], r['remote_calls'], asked), ('COMPLETED', 1, []))
+        self.assertEqual(self.events('tool_result')[1]['result']['error']['code'], 'WRITE_NOT_ALONE')
+        self.assertFalse(self.db.snapshot()['reservations'])
+
+    def test_59_read_tools_return_product_name(self):
+        self.assertEqual(self.s.get_stock('ACC-008')['name'], 'Webcam')
+        self.assertEqual({l['sku']: l['name'] for l in self.s.get_order('ORD-1002')['lines']},
+                         {'ACC-003': 'Mouse USB', 'ACC-004': 'Tastiera USB'})
+
+
 if __name__ == '__main__':
     unittest.main()

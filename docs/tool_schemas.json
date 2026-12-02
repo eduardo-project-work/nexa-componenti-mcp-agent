@@ -162,6 +162,9 @@
                     "type": "string",
                     "pattern": "^ACC-[0-9]{3}$"
                   },
+                  "name": {
+                    "type": "string"
+                  },
                   "on_hand": {
                     "type": "integer",
                     "minimum": 0
@@ -177,6 +180,7 @@
                 },
                 "required": [
                   "sku",
+                  "name",
                   "on_hand",
                   "reserved",
                   "available"
@@ -297,6 +301,9 @@
                           "type": "string",
                           "pattern": "^ACC-[0-9]{3}$"
                         },
+                        "name": {
+                          "type": "string"
+                        },
                         "requested_qty": {
                           "type": "integer",
                           "minimum": 0
@@ -313,6 +320,7 @@
                       "required": [
                         "order_id",
                         "sku",
+                        "name",
                         "requested_qty",
                         "fulfilled_qty",
                         "remaining"
